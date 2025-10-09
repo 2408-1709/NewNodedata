@@ -9,7 +9,7 @@ Newserver.use(cors({ origin: "*" }));
 Newserver.use(bodyParser.json());
 Newserver.use(express.json());
 
-Newserver.use("user",UsersData)
+Newserver.use("/user",UsersData)
 
 
 
