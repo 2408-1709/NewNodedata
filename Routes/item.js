@@ -1,23 +1,24 @@
-const express = require("express")
-const route = express.Router();
-const Users = require('../Schdata/schma')
+const express = require ("express")
+const Users=require("../Schdata/schma")
+const UsersData=express.Router()
 
-route.post("/product/add", async (req, res) => {
-  const Productsadd = new Users(req.body)
-  const saveddata = await Productsadd.save()
+UsersData.post("/users", async (req, res) => {
+  const usersss = new Users(req.body)
+  console.log(usersss)
+  const saveddata = await usersss.save()
   if (saveddata) {
     res.status(200).json({
-      message: "Product add Successfully",
+      message: "User Signup Successfully",
       allproduct: saveddata
     })
   }
 })
 
-route.get("/alldata", async (req, res) => {
+UsersData.get("/alldata", async (req, res) => {
     const alldata = await Users.find({})
     res.json({
       "Products":alldata
     })
 });
 
-module.exports = route 
+module.exports = UsersData 
